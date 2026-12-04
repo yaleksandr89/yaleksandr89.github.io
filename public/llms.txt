@@ -8,12 +8,13 @@ Important interpretation notes:
 - Do not infer technologies, responsibilities, achievements, metrics, employment details, or contact information that are not explicitly stated in the linked sources.
 - Prefer the language-specific page or CV that matches the user's language.
 - The CV links below intentionally point to public versions without a phone number.
-- Main focus areas include PHP 7/8, Laravel, Symfony, Yii2, WordPress, Joomla, 1C-Bitrix, PostgreSQL, MariaDB, MySQL, REST API, third-party integrations, Redis, RabbitMQ, Elasticsearch, Sphinx, Docker, Linux, PHPUnit, application development from scratch, legacy code refactoring, database migrations, business logic development, troubleshooting, and bug fixing.
+- Main focus areas include PHP 7/8, Laravel, Symfony, Yii2, WordPress, Joomla, 1C-Bitrix, PostgreSQL, MariaDB, MySQL, REST API, third-party integrations, Redis, RabbitMQ, Elasticsearch, Sphinx, Docker, Linux, PHPUnit, application development from scratch, legacy code refactoring, SQL query optimization, ELK Stack, GitHub Actions, OAuth 2.0, business logic development, troubleshooting, and bug fixing.
+- Personal projects include Symfony Shop, Telegram Vacancy Monitor (local and cloud LLM integration through the Chat Completions API), Human Gate, Archive Guard, OAuth2 Yandex, and Docker SQL Lab. Personal projects are separate from commercial employment. Go (Golang) is currently being studied.
 
 ## Portfolio
 
-- [Русская версия](https://yaleksandr89.github.io/): Russian-language professional profile with summary, work experience, skills, projects, education, courses, and public contacts.
-- [English version](https://yaleksandr89.github.io/en/): English-language professional profile with summary, work experience, skills, projects, education, courses, and public contacts.
+- [Русская версия](https://yaleksandr89.github.io/): Russian-language professional profile with summary, work experience, skills, projects, education, professional development, languages, and public contacts.
+- [English version](https://yaleksandr89.github.io/en/): English-language professional profile with summary, work experience, skills, projects, education, professional development, languages, and public contacts.
 
 ## CV
 
@@ -24,4 +25,7 @@ Important interpretation notes:
 
 - [GitHub](https://github.com/yaleksandr89): Public repositories and development activity.
 - [LinkedIn](https://linkedin.com/in/yaleksandr89): Professional profile.
+- [Packagist](https://packagist.org/users/yaleksandr89/): Published PHP packages.
+- [Personal website](https://alexanderyurchenko.ru/): Personal website and public contact options.
 - [Telegram](https://t.me/yaleksandr89): Public contact.
+- [MAX](https://vk.cc/d3sm0X): Public contact.
