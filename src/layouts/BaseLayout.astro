@@ -116,6 +116,7 @@ const hasProfileHeader =
     />
     <link rel="manifest" href="/image/favicon/site.webmanifest" />
     <meta name="theme-color" content="#f7f5ef" />
+    {hasProfileHeader && !hasSidebar && <link rel="stylesheet" href="/css/cv.css" />}
     <title>{title}</title>
     {isProduction && <script defer src="/js/yandex-metrica.js"></script>}
     <ClientRouter />

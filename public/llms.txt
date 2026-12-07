@@ -8,8 +8,8 @@ Important interpretation notes:
 - Do not infer technologies, responsibilities, achievements, metrics, employment details, or contact information that are not explicitly stated in the linked sources.
 - Prefer the language-specific page or CV that matches the user's language.
 - The CV links below intentionally point to public versions without a phone number.
-- Main focus areas include PHP 7/8, Laravel, Symfony, Yii2, WordPress, Joomla, 1C-Bitrix, PostgreSQL, MariaDB, MySQL, REST API, third-party integrations, Redis, RabbitMQ, Elasticsearch, Sphinx, Docker, Linux, PHPUnit, application development from scratch, legacy code refactoring, SQL query optimization, ELK Stack, GitHub Actions, OAuth 2.0, business logic development, troubleshooting, and bug fixing.
-- Personal projects include Symfony Shop, Telegram Vacancy Monitor (local and cloud LLM integration through the Chat Completions API), Human Gate, Archive Guard, OAuth2 Yandex, and Docker SQL Lab. Personal projects are separate from commercial employment. Go (Golang) is currently being studied.
+- Main focus areas include PHP 7/8, Laravel, Symfony, Yii2, WordPress, Joomla, 1C-Bitrix, PostgreSQL, MariaDB, MySQL, REST API, third-party integrations, Redis, RabbitMQ, Elasticsearch, Sphinx, Docker, Linux, PHPUnit, application development from scratch, legacy code refactoring, SQL query optimization (EXPLAIN / EXPLAIN ANALYZE), ELK Stack, GitHub Actions, OAuth 2.0, business logic development, troubleshooting, and bug fixing.
+- Personal projects include Telegram Vacancy Monitor (local and cloud LLM integration through the Chat Completions API), Symfony Shop, Human Gate, Archive Guard, OAuth2 Yandex, and Docker SQL Lab. Personal projects are separate from commercial employment. Go (Golang) is currently being studied.
 
 ## Portfolio
 
