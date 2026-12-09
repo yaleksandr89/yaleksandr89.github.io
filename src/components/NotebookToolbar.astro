@@ -1,0 +1,46 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  lang: string;
+  isNotFound: boolean;
+}
+
+const { lang, isNotFound } = Astro.props;
+const isRussian = lang === 'ru';
+const languages = [
+  { code: 'ru', label: 'Русский', href: isNotFound ? '/404.html' : '/' },
+  { code: 'en', label: 'English', href: isNotFound ? '/en/404/' : '/en/' },
+];
+const themes = [
+  { value: 'light', icon: 'mdi:white-balance-sunny', label: isRussian ? 'Светлая' : 'Light' },
+  { value: 'system', icon: 'mdi:monitor', label: isRussian ? 'Системная' : 'System' },
+  { value: 'dark', icon: 'mdi:weather-night', label: isRussian ? 'Тёмная' : 'Dark' },
+];
+---
+
+<header class="notebook-toolbar">
+  <div class="notebook-brand">
+    <img class="notebook-brand__light" src="/image/rectangle-logo-black.webp" width="2048" height="280" alt={isRussian ? 'Александр Юрченко' : 'Alexander Yurchenko'} />
+    <img class="notebook-brand__dark" src="/image/rectangle-logo-white.webp" width="2048" height="280" alt={isRussian ? 'Александр Юрченко' : 'Alexander Yurchenko'} />
+  </div>
+  <div class="notebook-toolbar__controls">
+    <nav class="notebook-control notebook-control--language" aria-label={isRussian ? 'Выбор языка' : 'Language selection'}>
+      <Icon name="mdi:translate" aria-hidden="true" />
+      {languages.map(({ code, label, href }) =>
+        code === lang ? (
+          <span lang={code} aria-current="page">{code.toUpperCase()}</span>
+        ) : (
+          <a lang={code} hreflang={code} href={href} aria-label={label}>{code.toUpperCase()}</a>
+        )
+      )}
+    </nav>
+    <div class="notebook-control" data-theme-controls hidden role="group" aria-label={isRussian ? 'Тема оформления' : 'Color theme'}>
+      {themes.map(({ value, icon, label }) => (
+        <button type="button" data-theme-choice={value} aria-pressed={value === 'light'} aria-label={label} title={label}>
+          <Icon name={icon} aria-hidden="true" />
+        </button>
+      ))}
+    </div>
+  </div>
+</header>

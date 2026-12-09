@@ -7,6 +7,7 @@
 
   let cleanupProfileHeaderMover;
   let cleanupDocumentPreviews;
+  let cleanupNotebookContents;
 
   const initProfileHeaderMover = () => {
     if (typeof cleanupProfileHeaderMover === 'function') {
@@ -190,6 +191,11 @@
 
     cvToggle.dataset.cvSelectorInitialized = 'true';
     cvToggle.addEventListener('change', syncCvLink);
+
+    const label = cvToggle.closest('label');
+    if (label) {
+      label.hidden = false;
+    }
   };
 
   const initDocumentPreviews = () => {
@@ -361,12 +367,168 @@
     cleanupDocumentPreviews = cleanup;
   };
 
+  const initNotebookContents = () => {
+    const details = document.querySelector('[data-notebook-contents]');
+    const trigger = details?.querySelector('summary');
+    const panel = details?.querySelector('nav');
+    if (!trigger || !panel) {
+      return;
+    }
+
+    const entries = Array.from(panel.querySelectorAll('a'), (link) => ({
+      link,
+      section: document.getElementById(link.hash.slice(1)),
+    })).filter(({ section }) => section);
+    const listeners = new AbortController();
+    const { signal } = listeners;
+    const animateDesktop = window.matchMedia('(min-width: 80rem) and (prefers-reduced-motion: no-preference)');
+    let activeLink;
+    let frame = 0;
+    let motion;
+    let closing = false;
+
+    const updateCurrentSection = () => {
+      frame = 0;
+      const height = document.documentElement.clientHeight;
+      const readingLine = Math.min(height / 4, 160);
+      const visible = entries.map(({ link, section }) => ({
+        link,
+        rect: section.getBoundingClientRect(),
+      })).filter(({ rect }) => rect.bottom > 0 && rect.top < height);
+      const atEnd = window.scrollY + height >= document.documentElement.scrollHeight - 2;
+      const current = atEnd
+        ? visible.at(-1)
+        : visible.findLast(({ rect }) => rect.top <= readingLine) ?? visible[0];
+
+      if (current?.link !== activeLink) {
+        activeLink?.removeAttribute('aria-current');
+        activeLink = current?.link;
+        activeLink?.setAttribute('aria-current', 'location');
+      }
+    };
+
+    const scheduleUpdate = () => {
+      if (!frame) {
+        frame = requestAnimationFrame(updateCurrentSection);
+      }
+    };
+
+    const finishMotion = () => {
+      motion?.cancel();
+      motion = undefined;
+      if (closing) {
+        details.open = false;
+      }
+      closing = false;
+      panel.inert = false;
+    };
+
+    const animatePanel = (open) => {
+      const current = details.open ? getComputedStyle(panel) : null;
+      const start = current
+        ? { opacity: current.opacity, translate: current.translate }
+        : { opacity: 0, translate: '1rem' };
+      motion?.cancel();
+
+      closing = !open;
+      details.open = true;
+      panel.inert = closing;
+      const animation = panel.animate(
+        [start, open ? { opacity: 1, translate: '0px' } : { opacity: 0, translate: '1rem' }],
+        { duration: 200, easing: 'ease-out', fill: 'both' },
+      );
+      motion = animation;
+      animation.onfinish = () => {
+        if (motion === animation) {
+          finishMotion();
+        }
+      };
+    };
+
+    const canAnimate = () => animateDesktop.matches && typeof panel.animate === 'function';
+
+    const close = (focusTarget = trigger) => {
+      if (!details.open || closing) {
+        return;
+      }
+
+      if (details.contains(document.activeElement)) {
+        focusTarget.focus({ preventScroll: true });
+      }
+      if (canAnimate()) {
+        animatePanel(false);
+      } else {
+        panel.inert = true;
+        details.open = false;
+      }
+    };
+
+    trigger.addEventListener('click', (event) => {
+      if (event.defaultPrevented) {
+        return;
+      }
+
+      delete details.dataset.instantClose;
+      if (details.open && !closing) {
+        event.preventDefault();
+        close();
+      } else if (canAnimate()) {
+        event.preventDefault();
+        animatePanel(true);
+      } else {
+        panel.inert = false;
+      }
+    }, { signal });
+    animateDesktop.addEventListener('change', finishMotion, { signal });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        close();
+      }
+    }, { signal });
+    document.addEventListener('click', (event) => {
+      if (!details.contains(event.target)) {
+        close();
+      }
+    }, { signal });
+    entries.forEach(({ link, section }) => {
+      link.addEventListener('click', (event) => {
+        if (!event.defaultPrevented && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+          if (!canAnimate()) {
+            details.dataset.instantClose = '';
+          }
+          close(section);
+        }
+      }, { signal });
+    });
+    details.addEventListener('toggle', scheduleUpdate, { signal });
+    window.addEventListener('scroll', scheduleUpdate, { passive: true, signal });
+    window.addEventListener('resize', scheduleUpdate, { signal });
+    window.addEventListener('hashchange', scheduleUpdate, { signal });
+    document.addEventListener('astro:page-load', scheduleUpdate, { signal });
+
+    const observer = new ResizeObserver(scheduleUpdate);
+    observer.observe(document.getElementById('main-content'));
+    scheduleUpdate();
+
+    cleanupNotebookContents = () => {
+      listeners.abort();
+      finishMotion();
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      cleanupNotebookContents = undefined;
+    };
+  };
+
   initProfileHeaderMover();
   initDisclosures();
   initCvSelector();
   initDocumentPreviews();
+  initNotebookContents();
 
   document.addEventListener('astro:before-swap', () => {
+    cleanupNotebookContents?.();
+
     if (typeof cleanupProfileHeaderMover === 'function') {
       cleanupProfileHeaderMover();
     }
@@ -381,5 +543,6 @@
     initDisclosures();
     initCvSelector();
     initDocumentPreviews();
+    initNotebookContents();
   });
 })();
