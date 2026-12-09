@@ -1,10 +1,12 @@
 ---
 import '../styles/global.css';
 import { Icon } from 'astro-icon/components';
+import NotebookToolbar from '../components/NotebookToolbar.astro';
 import { ClientRouter } from 'astro:transitions';
 
 interface Props {
   lang: string;
+  notebook?: 'cv' | '404';
   title: string;
   description: string;
   robotsContent?: string;
@@ -13,12 +15,16 @@ interface Props {
   openGraph?: {
     imageUrl: string;
     imageAlt: string;
+    imageType: string;
+    imageWidth: number;
+    imageHeight: number;
   };
   structuredData?: Record<string, unknown>;
 }
 
 const {
   lang,
+  notebook,
   title,
   description,
   robotsContent,
@@ -29,6 +35,7 @@ const {
 } = Astro.props;
 const ogLocale = lang === 'ru' ? 'ru_RU' : 'en_US';
 const ogAlternateLocale = lang === 'ru' ? 'en_US' : 'ru_RU';
+const ogSiteName = lang === 'ru' ? 'Александр Юрченко — Онлайн-резюме' : 'Alexander Yurchenko — Online CV';
 const isProduction = import.meta.env.PROD;
 const skipLinkText =
   lang === 'ru' ? 'Перейти к основному содержимому' : 'Skip to main content';
@@ -54,6 +61,8 @@ const hasProfileHeader =
         />
       )
     }
+    <meta name="theme-color" content={notebook ? '#f5f5f2' : '#f7f5ef'} />
+    {notebook && <script is:inline src="/js/theme.js"></script>}
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
@@ -72,13 +81,13 @@ const hasProfileHeader =
           <meta property="og:title" content={title} />
           <meta property="og:description" content={description} />
           <meta property="og:url" content={canonicalUrl} />
-          <meta property="og:site_name" content="Alexander Yurchenko" />
+          <meta property="og:site_name" content={ogSiteName} />
           <meta property="og:locale" content={ogLocale} />
           <meta property="og:locale:alternate" content={ogAlternateLocale} />
           <meta property="og:image" content={openGraph.imageUrl} />
-          <meta property="og:image:type" content="image/png" />
-          <meta property="og:image:width" content="1200" />
-          <meta property="og:image:height" content="630" />
+          <meta property="og:image:type" content={openGraph.imageType} />
+          <meta property="og:image:width" content={openGraph.imageWidth} />
+          <meta property="og:image:height" content={openGraph.imageHeight} />
           <meta property="og:image:alt" content={openGraph.imageAlt} />
           <meta name="twitter:card" content="summary_large_image" />
           <meta name="twitter:title" content={title} />
@@ -114,8 +123,9 @@ const hasProfileHeader =
       sizes="180x180"
       href="/image/favicon/apple-touch-icon.png"
     />
+    <link rel="mask-icon" href="/image/favicon/safari-pinned-tab.svg" color="#ff8d2e" />
+    <meta name="msapplication-config" content="/image/favicon/browserconfig.xml" />
     <link rel="manifest" href="/image/favicon/site.webmanifest" />
-    <meta name="theme-color" content="#f7f5ef" />
     {hasProfileHeader && !hasSidebar && <link rel="stylesheet" href="/css/cv.css" />}
     <title>{title}</title>
     {isProduction && <script defer src="/js/yandex-metrica.js"></script>}
@@ -139,13 +149,15 @@ const hasProfileHeader =
     <div
       class:list={[
         'site-shell',
+        notebook && 'notebook-shell',
         hasSidebar && 'site-shell--with-sidebar',
         !hasSidebar && 'site-shell--single',
         hasLanguageSwitcher && 'site-shell--has-language',
       ]}
     >
+      {notebook && <NotebookToolbar lang={lang} isNotFound={notebook === '404'} />}
       {
-        hasLanguageSwitcher && (
+        !notebook && hasLanguageSwitcher && (
           <nav class="language-switcher" aria-label={languageSwitcherLabel}>
             <Icon
               class="sidebar-icon language-switcher__icon"

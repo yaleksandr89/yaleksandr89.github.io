@@ -1,27 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { Icon } from 'astro-icon/components';
 ---
 
 <BaseLayout
   lang="ru"
+  notebook="404"
   title="404 — Страница не найдена"
   description="Запрошенная страница не найдена."
   robotsContent="noindex, follow"
 >
   <div class="not-found-page">
-    <nav class="language-switcher not-found-page__language" aria-label="Выбор языка">
-      <Icon
-        class="sidebar-icon language-switcher__icon"
-        name="mdi:translate"
-        aria-hidden="true"
-      />
-      <div class="language-switcher__control">
-        <span class="language-switcher__item" aria-current="page">RU</span>
-        <a class="language-switcher__item" href="/en/404/">EN</a>
-      </div>
-    </nav>
-
     <article class="not-found">
       <div class="not-found__rail" aria-hidden="true">
         <p class="not-found__code">404</p>

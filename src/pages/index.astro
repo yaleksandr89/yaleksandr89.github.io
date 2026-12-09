@@ -1,13 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import NotebookContents from '../components/NotebookContents.astro';
 import { Icon } from 'astro-icon/components';
+
+const title = 'Александр Юрченко — PHP Backend-разработчик | Онлайн-резюме';
+const description =
+  'PHP Backend-разработчик с 6 годами коммерческого опыта: веб-приложения, REST API, интеграции и SQL. Активно изучает Go.';
+const canonicalUrl = 'https://yaleksandr89.github.io/';
+const websiteId = 'https://yaleksandr89.github.io/#website';
+const personId = 'https://alexanderyurchenko.ru/#person';
 ---
 
 <BaseLayout
   lang="ru"
-  title="Александр Юрченко — PHP Backend-разработчик"
-  description="PHP Backend-разработчик с 6 годами коммерческого опыта: Laravel, Symfony, SQL, REST API, RabbitMQ, Docker и внешние интеграции."
-  canonicalUrl="https://yaleksandr89.github.io/"
+  notebook="cv"
+  title={title}
+  description={description}
+  canonicalUrl={canonicalUrl}
   languageAlternates={[
     { hreflang: 'ru', href: 'https://yaleksandr89.github.io/' },
     { hreflang: 'en', href: 'https://yaleksandr89.github.io/en/' },
@@ -15,110 +24,121 @@ import { Icon } from 'astro-icon/components';
   ]}
   openGraph={{
     imageUrl: 'https://yaleksandr89.github.io/image/social/og-ru.png',
-    imageAlt: 'Александр Юрченко — PHP Backend-разработчик',
+    imageAlt: 'Онлайн-резюме. Александр Юрченко. PHP Backend / Go-разработчик.',
+    imageType: 'image/png',
+    imageWidth: 1731,
+    imageHeight: 909,
   }}
   structuredData={{
     '@context': 'https://schema.org',
-    '@type': 'ProfilePage',
-    inLanguage: 'ru',
-    url: 'https://yaleksandr89.github.io/',
-    name: 'Александр Юрченко — PHP Backend-разработчик',
-    description:
-      'PHP Backend-разработчик с 6 годами коммерческого опыта: Laravel, Symfony, SQL, REST API, RabbitMQ, Docker и внешние интеграции.',
-    mainEntity: {
-      '@id': 'https://yaleksandr89.github.io/#person',
-      '@type': 'Person',
-      name: 'Александр Юрченко',
-      jobTitle: 'PHP Backend-разработчик',
-      url: 'https://yaleksandr89.github.io/',
-      image: 'https://yaleksandr89.github.io/image/yaleksandr89.jpg',
-      description:
-        'PHP Backend-разработчик с 6 годами коммерческого опыта: Laravel, Symfony, SQL, REST API, RabbitMQ, Docker и внешние интеграции.',
-      knowsAbout: [
-        'PHP 7/8 (Native PHP)',
-        'SQL',
-        'JavaScript',
-        'Laravel',
-        'Symfony',
-        'Yii (Yii2)',
-        'PostgreSQL',
-        'MySQL',
-        'MariaDB',
-        'оптимизация SQL-запросов',
-        'EXPLAIN',
-        'EXPLAIN ANALYZE',
-        'Elasticsearch',
-        'Sphinx',
-        'Redis',
-        'RabbitMQ',
-        'REST API',
-        'SOAP',
-        'OAuth 2.0',
-        'JSON',
-        'XML',
-        'ERP/1С',
-        'Docker',
-        'Docker Compose',
-        'Linux',
-        'WSL2',
-        'Git',
-        'GitHub',
-        'GitLab',
-        'Gitea',
-        'GitHub Actions',
-        'Zabbix',
-        'ELK Stack',
-        'PHPUnit',
-        'Postman',
-        'Composer',
-        'Xdebug',
-        'PhpStorm',
-        'ООП (OOP)',
-        'MVC',
-        'SOLID',
-        'DRY',
-        'KISS',
-        'рефакторинг',
-        'Vue.js',
-        'HTML',
-        'CSS',
-        'jQuery',
-        'WordPress',
-        'Joomla',
-        '1С-Битрикс',
-        'ChatGPT Projects',
-        'Codex',
-        'OpenCode',
-        'AI Agents',
-        'LM Studio',
-        'локальные модели Qwen',
-        'Chat Completions API',
-      ],
-    },
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': websiteId,
+        url: 'https://yaleksandr89.github.io/',
+        name: 'Alexander Yurchenko — Online CV',
+        alternateName: 'Александр Юрченко — Онлайн-резюме',
+        inLanguage: ['ru', 'en'],
+        publisher: { '@id': personId },
+      },
+      {
+        '@type': 'ProfilePage',
+        '@id': canonicalUrl + '#profile',
+        inLanguage: 'ru',
+        url: canonicalUrl,
+        name: title,
+        description,
+        isPartOf: { '@id': websiteId },
+        mainEntity: {
+          '@id': personId,
+          '@type': 'Person',
+          name: 'Александр Юрченко',
+          alternateName: ['Alexander Yurchenko', 'yaleksandr89'],
+          jobTitle: 'PHP Backend-разработчик',
+          url: 'https://alexanderyurchenko.ru/',
+          description,
+          sameAs: ['https://github.com/yaleksandr89'],
+          knowsAbout: [
+            'PHP 7/8',
+            'SQL',
+            'JavaScript',
+            'Laravel',
+            'Symfony',
+            'Yii2',
+            'PostgreSQL',
+            'MySQL',
+            'MariaDB',
+            'оптимизация SQL-запросов',
+            'EXPLAIN',
+            'EXPLAIN ANALYZE',
+            'Elasticsearch',
+            'Sphinx',
+            'Redis',
+            'RabbitMQ',
+            'REST API',
+            'SOAP',
+            'OAuth 2.0',
+            'JSON',
+            'XML',
+            'ERP/1С',
+            'Docker',
+            'Docker Compose',
+            'Linux',
+            'WSL2',
+            'Git',
+            'GitHub',
+            'GitLab',
+            'Gitea',
+            'GitHub Actions',
+            'Zabbix',
+            'ELK Stack',
+            'PHPUnit',
+            'Postman',
+            'Composer',
+            'Xdebug',
+            'PhpStorm',
+            'ООП',
+            'MVC',
+            'SOLID',
+            'DRY',
+            'KISS',
+            'рефакторинг',
+            'Vue.js',
+            'HTML',
+            'CSS',
+            'jQuery',
+            'WordPress',
+            'Joomla',
+            '1С-Битрикс',
+            'ChatGPT Projects',
+            'Codex',
+            'OpenCode',
+            'AI Agents',
+            'LM Studio',
+            'локальные модели Qwen',
+            'Chat Completions API',
+          ],
+        },
+      },
+    ],
   }}
 >
   <span slot="profile-name">Александр Юрченко</span>
   <span slot="profile-role">PHP Backend-разработчик</span>
-  <div class="language-switcher__control" slot="language-switcher">
-    <span class="language-switcher__item" aria-current="page">RU</span>
-    <a class="language-switcher__item" href="/en/">EN</a>
-  </div>
 
   <div class="cv-linear">
     <div class="cv-intro">
       <p class="cv-location">Санкт-Петербург, Россия | Удалённая работа, гибрид</p>
       <address class="cv-contacts" aria-label="Контакты">
-        <p><strong>Email:</strong> <a href="mailto:i@alexanderyurchenko.ru">i@alexanderyurchenko.ru</a> / <a href="mailto:y.aleksandr89@yandex.ru">y.aleksandr89@yandex.ru</a> / <a href="mailto:y.aleksandr89@gmail.com">y.aleksandr89@gmail.com</a></p>
-        <p><strong>Telegram:</strong> <a href="https://t.me/yaleksandr89" target="_blank" rel="noopener noreferrer nofollow">t.me/yaleksandr89</a></p>
-        <p><strong>MAX:</strong> <a href="https://vk.cc/d3sm0X" target="_blank" rel="noopener noreferrer nofollow">vk.cc/d3sm0X</a></p>
-        <p><strong>GitHub:</strong> <a href="https://github.com/yaleksandr89" target="_blank" rel="noopener noreferrer nofollow">github.com/yaleksandr89</a></p>
-        <p><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/yaleksandr89" target="_blank" rel="noopener noreferrer nofollow">linkedin.com/in/yaleksandr89</a></p>
-        <p><strong>Личный сайт:</strong> <a href="https://alexanderyurchenko.ru/" target="_blank" rel="noopener noreferrer nofollow">alexanderyurchenko.ru</a></p>
-        <p><strong>HeadHunter:</strong> <a href="https://spb.hh.ru/resume/b2eaac8aff097cfcdc0039ed1f45507a725a36" target="_blank" rel="noopener noreferrer nofollow">Резюме на hh.ru</a></p>
-        <p><strong>ВКонтакте:</strong> <a href="https://vk.me/y.aleksandr89" target="_blank" rel="noopener noreferrer nofollow">vk.me/y.aleksandr89</a></p>
+        <p><strong><Icon name="mdi:email-outline" aria-hidden="true" /> Email:</strong> <a class="text-link" href="mailto:i@alexanderyurchenko.ru"><span class="text-link__label">i@alexanderyurchenko.ru</span></a> / <a class="text-link" href="mailto:y.aleksandr89@yandex.ru"><span class="text-link__label">y.aleksandr89@yandex.ru</span></a> / <a class="text-link" href="mailto:y.aleksandr89@gmail.com"><span class="text-link__label">y.aleksandr89@gmail.com</span></a></p>
+        <p><strong><Icon name="mdi:message-outline" aria-hidden="true" /> Telegram:</strong> <a class="text-link" href="https://t.me/yaleksandr89" target="_blank" rel="noopener noreferrer nofollow"><span class="text-link__label">t.me/yaleksandr89</span></a></p>
+        <p><strong><Icon name="mdi:message-outline" aria-hidden="true" /> Макс:</strong> <a class="text-link" href="https://vk.cc/d3sm0X" target="_blank" rel="noopener noreferrer nofollow"><span class="text-link__label">vk.cc/d3sm0X</span></a></p>
+        <p><strong><Icon name="mdi:github" aria-hidden="true" /> GitHub:</strong> <a class="text-link" href="https://github.com/yaleksandr89" target="_blank" rel="noopener noreferrer nofollow"><span class="text-link__label">github.com/yaleksandr89</span></a></p>
+        <p><strong><Icon name="mdi:web" aria-hidden="true" /> Личный сайт:</strong> <a class="text-link" href="https://alexanderyurchenko.ru/" target="_blank" rel="noopener noreferrer nofollow"><span class="text-link__label">alexanderyurchenko.ru</span></a></p>
+        <p><strong><Icon name="mdi:briefcase-outline" aria-hidden="true" /> HeadHunter:</strong> <a class="text-link" href="https://spb.hh.ru/resume/b2eaac8aff097cfcdc0039ed1f45507a725a36" target="_blank" rel="noopener noreferrer nofollow"><span class="text-link__label">Резюме на hh.ru</span></a></p>
+        <p><strong><Icon name="mdi:account-group-outline" aria-hidden="true" /> ВКонтакте:</strong> <a class="text-link" href="https://vk.me/y.aleksandr89" target="_blank" rel="noopener noreferrer nofollow"><span class="text-link__label">vk.me/y.aleksandr89</span></a></p>
       </address>
       <section class="cv-actions" aria-label="Скачать PDF">
-        <label for="cv-phone-ru"><input id="cv-phone-ru" type="checkbox" data-cv-toggle /> Добавить телефон в контакты</label>
         <a
           class="cv-action"
           href="/cv/cv_yurchenko_a_a_rus_2026_without_phone.pdf"
@@ -131,12 +151,16 @@ import { Icon } from 'astro-icon/components';
           data-cv-without-phone-download="cv_yurchenko_a_a_rus_2026_without_phone.pdf"
           data-cv-without-phone-text="Скачать резюме без телефона (PDF)"
         >
+          <Icon name="mdi:download" aria-hidden="true" />
           <span data-cv-link-text>Скачать резюме без телефона (PDF)</span>
         </a>
+        <label hidden for="cv-phone-ru"><input id="cv-phone-ru" type="checkbox" data-cv-toggle /> Добавить телефон в контакты</label>
       </section>
     </div>
 
-    <section class="cv-section" id="summary" aria-labelledby="summary-title">
+    <NotebookContents lang="ru" />
+
+    <section class="cv-section" id="summary" tabindex="-1" aria-labelledby="summary-title">
       <h2 id="summary-title">О себе</h2>
       <p>PHP Backend-разработчик с 6 годами коммерческого опыта. Основные фреймворки: Laravel и Symfony.</p>
       <p>Могу взять на себя разработку веб-приложений и отдельных модулей с нуля: от проектирования архитектуры и структуры данных до реализации бизнес-логики, API, интеграций и тестирования.</p>
@@ -145,16 +169,16 @@ import { Icon } from 'astro-icon/components';
       <p>Разрабатываю и публикую собственные PHP-библиотеки и Composer-пакеты. Использую AI-агентов в разработке, самостоятельно проверяю код и результаты их работы. Реализовал интеграцию локальных и облачных LLM в собственном PHP-приложении Telegram Vacancy Monitor. Активно изучаю Go (Golang).</p>
     </section>
 
-    <section class="cv-section" id="skills" aria-labelledby="skills-title">
+    <section class="cv-section" id="skills" tabindex="-1" aria-labelledby="skills-title">
       <h2 id="skills-title">Технические навыки</h2>
       <dl class="cv-skills">
-        <div><dt>Языки:</dt><dd>PHP 7/8 (Native PHP), JavaScript.</dd></div>
-        <div><dt>Фреймворки:</dt><dd>Laravel, Symfony, Yii (Yii2).</dd></div>
+        <div><dt>Языки:</dt><dd>PHP 7/8, JavaScript.</dd></div>
+        <div><dt>Фреймворки:</dt><dd>Laravel, Symfony, Yii2.</dd></div>
         <div><dt>Базы данных:</dt><dd>SQL, PostgreSQL, MySQL, MariaDB, EXPLAIN / EXPLAIN ANALYZE.</dd></div>
         <div><dt>Поиск и кеширование:</dt><dd>Elasticsearch, Sphinx, Redis.</dd></div>
         <div><dt>Очереди сообщений:</dt><dd>RabbitMQ.</dd></div>
         <div><dt>API и интеграции:</dt><dd>REST API, SOAP, OAuth 2.0, JSON, XML, ERP/1С.</dd></div>
-        <div><dt>Архитектура:</dt><dd>ООП (OOP), MVC, SOLID, DRY, KISS.</dd></div>
+        <div><dt>Архитектура:</dt><dd>ООП, MVC, SOLID, DRY, KISS.</dd></div>
       </dl>
       <h3>Инструменты и практики разработки</h3>
       <dl class="cv-skills">
@@ -167,11 +191,11 @@ import { Icon } from 'astro-icon/components';
       </dl>
     </section>
 
-    <section class="cv-section" id="experience" aria-labelledby="experience-title">
+    <section class="cv-section" id="experience" tabindex="-1" aria-labelledby="experience-title">
       <h2 id="experience-title">Опыт работы</h2>
       <article class="cv-entry">
-        <h3><a href="https://r-express.ru" target="_blank" rel="noopener noreferrer nofollow">Русский Экспресс</a></h3>
-        <p class="cv-meta">PHP-разработчик | Ноябрь 2024 – март 2026</p>
+        <h3><a class="text-link" href="https://r-express.ru" target="_blank" rel="noopener noreferrer nofollow"><span class="text-link__label">Русский Экспресс</span></a></h3>
+        <p class="cv-meta"><span>PHP-разработчик</span><span class="cv-meta__separator"> | </span><span class="cv-meta__dates">Ноябрь 2024 – март 2026</span></p>
         <p>Разработка B2B-платформы бронирования туристических услуг для агентств и партнёров.</p>
         <ul class="cv-responsibilities">
           <li>Перевёл часть обмена данными с ERP/1С с push на polling.</li>
@@ -182,15 +206,28 @@ import { Icon } from 'astro-icon/components';
           <li>Разрабатывал REST API и интеграции с ERP/1С и внутренними сервисами.</li>
           <li>Диагностировал и устранял ошибки в production.</li>
         </ul>
-        <p class="cv-stack"><strong>Стек: </strong>PHP 8, Laravel, MariaDB, Redis, Elasticsearch, Docker, GitLab, REST API, ERP/1С.</p>
+        <div class="cv-stack">
+          <strong>Стек:</strong>
+          <ul role="list">
+            <li>PHP 8</li>
+            <li>Laravel</li>
+            <li>MariaDB</li>
+            <li>Redis</li>
+            <li>Elasticsearch</li>
+            <li>Docker</li>
+            <li>GitLab</li>
+            <li>REST API</li>
+            <li>ERP/1С</li>
+          </ul>
+        </div>
         <h4>Проект</h4>
         <ul class="cv-links">
-          <li><a href="https://online-express.ru" target="_blank" rel="noopener noreferrer nofollow">https://online-express.ru</a> — платформа бронирования туристических услуг.</li>
+          <li><a class="text-link" href="https://online-express.ru" target="_blank" rel="noopener noreferrer nofollow"><span class="text-link__label">https://online-express.ru</span></a> — платформа бронирования туристических услуг.</li>
         </ul>
       </article>
       <article class="cv-entry">
-        <h3><a href="https://wone-it.ru" target="_blank" rel="noopener noreferrer nofollow">WONE IT</a></h3>
-        <p class="cv-meta">Программист-разработчик | Июль 2023 – август 2024</p>
+        <h3><a class="text-link" href="https://wone-it.ru" target="_blank" rel="noopener noreferrer nofollow"><span class="text-link__label">WONE IT</span></a></h3>
+        <p class="cv-meta"><span>Программист-разработчик</span><span class="cv-meta__separator"> | </span><span class="cv-meta__dates">Июль 2023 – август 2024</span></p>
         <p>Разработка внутренних веб-систем и приложений для внешних заказчиков.</p>
         <ul class="cv-responsibilities">
           <li>Реализовал новую функциональность корпоративной системы учёта отсутствий сотрудников, создавал и дорабатывал компоненты интерфейса на Vue.js.</li>
@@ -200,16 +237,32 @@ import { Icon } from 'astro-icon/components';
           <li>Поддерживал и дорабатывал образовательный проект «Тотальный диктант» на Битриксе.</li>
           <li>Уточнял требования заказчиков, согласовывал изменения и проверял результаты реализации.</li>
         </ul>
-        <p class="cv-stack"><strong>Стек: </strong>PHP 8, Laravel, PostgreSQL, MariaDB, Vue.js, JavaScript, 1С-Битрикс, REST API, Zabbix, Git, GitLab, Linux.</p>
+        <div class="cv-stack">
+          <strong>Стек:</strong>
+          <ul role="list">
+            <li>PHP 8</li>
+            <li>Laravel</li>
+            <li>PostgreSQL</li>
+            <li>MariaDB</li>
+            <li>Vue.js</li>
+            <li>JavaScript</li>
+            <li>1С-Битрикс</li>
+            <li>REST API</li>
+            <li>Zabbix</li>
+            <li>Git</li>
+            <li>GitLab</li>
+            <li>Linux</li>
+          </ul>
+        </div>
         <h4>Проекты</h4>
         <ul class="cv-links">
-          <li>Внутренняя корпоративная HRM-система на основе форка сервиса Vacation (<a href="https://vacation.fmf.dev/" target="_blank" rel="noopener noreferrer nofollow">https://vacation.fmf.dev/</a>).</li>
-          <li><a href="https://totaldict.ru" target="_blank" rel="noopener noreferrer nofollow">https://totaldict.ru</a> — образовательный проект «Тотальный диктант».</li>
+          <li>Внутренняя корпоративная HRM-система на основе форка сервиса Vacation (<a class="text-link" href="https://vacation.fmf.dev/" target="_blank" rel="noopener noreferrer nofollow"><span class="text-link__label">https://vacation.fmf.dev/</span></a>).</li>
+          <li><a class="text-link" href="https://totaldict.ru" target="_blank" rel="noopener noreferrer nofollow"><span class="text-link__label">https://totaldict.ru</span></a> — образовательный проект «Тотальный диктант».</li>
         </ul>
       </article>
       <article class="cv-entry">
-        <h3><a href="https://ppr.ru" target="_blank" rel="noopener noreferrer nofollow">Программный Продукт</a></h3>
-        <p class="cv-meta">Инженер-программист | Июль 2020 – июнь 2023</p>
+        <h3><a class="text-link" href="https://ppr.ru" target="_blank" rel="noopener noreferrer nofollow"><span class="text-link__label">Программный Продукт</span></a></h3>
+        <p class="cv-meta"><span>Инженер-программист</span><span class="cv-meta__separator"> | </span><span class="cv-meta__dates">Июль 2020 – июнь 2023</span></p>
         <p>Разработка веб-приложений для внешних заказчиков, включая крупные информационные проекты Москвы.</p>
         <ul class="cv-responsibilities">
           <li>Разработал Symfony Bundle для генерации sitemap с гибкой конфигурацией.</li>
@@ -220,56 +273,70 @@ import { Icon } from 'astro-icon/components';
           <li>Реализовывал бизнес-логику веб-приложений на PHP и Symfony.</li>
           <li>Модернизировал существующие приложения и проводил рефакторинг кода.</li>
         </ul>
-        <p class="cv-stack"><strong>Стек: </strong>PHP 7/8, Symfony, WordPress, Joomla, PostgreSQL, MariaDB, Sphinx, JavaScript, REST API, GitLab.</p>
+        <div class="cv-stack">
+          <strong>Стек:</strong>
+          <ul role="list">
+            <li>PHP 7/8</li>
+            <li>Symfony</li>
+            <li>WordPress</li>
+            <li>Joomla</li>
+            <li>PostgreSQL</li>
+            <li>MariaDB</li>
+            <li>Sphinx</li>
+            <li>JavaScript</li>
+            <li>REST API</li>
+            <li>GitLab</li>
+          </ul>
+        </div>
         <h4>Избранные проекты</h4>
         <ul class="cv-links">
-          <li><a href="https://renovation.opmoscow.ru" target="_blank" rel="noopener noreferrer nofollow">https://renovation.opmoscow.ru</a> — информационный портал программы реновации.</li>
-          <li><a href="https://opmoscow.ru" target="_blank" rel="noopener noreferrer nofollow">https://opmoscow.ru</a> — портал Общественной палаты города Москвы.</li>
-          <li><a href="https://mosvolonter.ru" target="_blank" rel="noopener noreferrer nofollow">https://mosvolonter.ru</a> — платформа городских волонтёрских проектов.</li>
-          <li><a href="https://business-ombudsman.mos.ru" target="_blank" rel="noopener noreferrer nofollow">https://business-ombudsman.mos.ru</a> — портал защиты прав предпринимателей.</li>
-          <li><a href="https://atlasreal.at" target="_blank" rel="noopener noreferrer nofollow">https://atlasreal.at</a> — веб-решения в сфере недвижимости.</li>
+          <li><a class="text-link" href="https://renovation.opmoscow.ru" target="_blank" rel="noopener noreferrer nofollow"><span class="text-link__label">https://renovation.opmoscow.ru</span></a> — информационный портал программы реновации.</li>
+          <li><a class="text-link" href="https://opmoscow.ru" target="_blank" rel="noopener noreferrer nofollow"><span class="text-link__label">https://opmoscow.ru</span></a> — портал Общественной палаты города Москвы.</li>
+          <li><a class="text-link" href="https://mosvolonter.ru" target="_blank" rel="noopener noreferrer nofollow"><span class="text-link__label">https://mosvolonter.ru</span></a> — платформа городских волонтёрских проектов.</li>
+          <li><a class="text-link" href="https://business-ombudsman.mos.ru" target="_blank" rel="noopener noreferrer nofollow"><span class="text-link__label">https://business-ombudsman.mos.ru</span></a> — портал защиты прав предпринимателей.</li>
+          <li><a class="text-link" href="https://atlasreal.at" target="_blank" rel="noopener noreferrer nofollow"><span class="text-link__label">https://atlasreal.at</span></a> — веб-решения в сфере недвижимости.</li>
         </ul>
       </article>
     </section>
 
-    <section class="cv-section" id="projects" aria-labelledby="projects-title">
+    <section class="cv-section" id="projects" tabindex="-1" aria-labelledby="projects-title">
       <h2 id="projects-title">Собственные проекты и Open Source</h2>
       <article class="cv-entry">
         <h3>Telegram Vacancy Monitor</h3>
         <p>PHP-приложение для персонального анализа вакансий с помощью ИИ. Интеграция локальных и облачных LLM через Chat Completions API, Telegram Bot API, хранение данных в SQLite, защита от повторной обработки сообщений. Поддерживает локальный запуск и развёртывание на VDS с использованием webhook и cron.</p>
-        <p class="cv-project-link"><a href="https://github.com/yaleksandr89/telegram-vacancy-monitor" target="_blank" rel="noopener noreferrer nofollow">github.com/yaleksandr89/telegram-vacancy-monitor</a></p>
+        <p class="cv-project-link"><a class="text-link" href="https://github.com/yaleksandr89/telegram-vacancy-monitor" target="_blank" rel="noopener noreferrer nofollow"><span class="text-link__label">github.com/yaleksandr89/telegram-vacancy-monitor</span></a></p>
       </article>
       <article class="cv-entry">
         <h3>Symfony Shop</h3>
         <p>Интернет-магазин на Symfony, разработанный с нуля. Реализованы каталог товаров, корзина, оформление заказов, личный кабинет, административная часть, API на базе API Platform и OAuth-авторизация. Настроены Docker Compose, автоматизированные тесты и CI.</p>
-        <p class="cv-project-link"><a href="https://github.com/yaleksandr89/symfony-shop" target="_blank" rel="noopener noreferrer nofollow">github.com/yaleksandr89/symfony-shop</a></p>
+        <p class="cv-project-link"><a class="text-link" href="https://github.com/yaleksandr89/symfony-shop" target="_blank" rel="noopener noreferrer nofollow"><span class="text-link__label">github.com/yaleksandr89/symfony-shop</span></a></p>
       </article>
       <article class="cv-entry">
         <h3>PHP-библиотеки и Composer-пакеты</h3>
-        <p class="cv-packagist">Все опубликованные пакеты на Packagist: <a href="https://packagist.org/users/yaleksandr89/" target="_blank" rel="noopener noreferrer nofollow">packagist.org/users/yaleksandr89/</a></p>
+        <p class="cv-packagist">Все опубликованные пакеты на Packagist: <a class="text-link" href="https://packagist.org/users/yaleksandr89/" target="_blank" rel="noopener noreferrer nofollow"><span class="text-link__label">packagist.org/users/yaleksandr89/</span></a></p>
         <h4>Human Gate</h4>
         <p>Независимая PHP-библиотека для генерации и серверной проверки CAPTCHA. Поддерживает несколько типов капчи, ограничения числа попыток, срок действия и защиту от повторного использования ответа.</p>
-        <p class="cv-project-link"><a href="https://github.com/yaleksandr89/human-gate" target="_blank" rel="noopener noreferrer nofollow">github.com/yaleksandr89/human-gate</a></p>
+        <p class="cv-project-link"><a class="text-link" href="https://github.com/yaleksandr89/human-gate" target="_blank" rel="noopener noreferrer nofollow"><span class="text-link__label">github.com/yaleksandr89/human-gate</span></a></p>
         <h4>Archive Guard</h4>
         <p>PHP-библиотека для безопасной проверки и извлечения архивов ZIP, TAR и TAR.GZ. Валидация путей, ограничения размеров распаковываемых данных, типизированные результаты проверки и обработка конфликтов при извлечении файлов.</p>
-        <p class="cv-project-link"><a href="https://github.com/yaleksandr89/archive-guard" target="_blank" rel="noopener noreferrer nofollow">github.com/yaleksandr89/archive-guard</a></p>
+        <p class="cv-project-link"><a class="text-link" href="https://github.com/yaleksandr89/archive-guard" target="_blank" rel="noopener noreferrer nofollow"><span class="text-link__label">github.com/yaleksandr89/archive-guard</span></a></p>
         <h4>OAuth2 Yandex</h4>
         <p>Клиент Yandex ID для league/oauth2-client. Поддержка OAuth 2.0 Authorization Code Flow, PKCE, получения и обновления токенов, интеграции с Symfony.</p>
-        <p class="cv-project-link"><a href="https://github.com/yaleksandr89/oauth2-yandex" target="_blank" rel="noopener noreferrer nofollow">github.com/yaleksandr89/oauth2-yandex</a></p>
+        <p class="cv-project-link"><a class="text-link" href="https://github.com/yaleksandr89/oauth2-yandex" target="_blank" rel="noopener noreferrer nofollow"><span class="text-link__label">github.com/yaleksandr89/oauth2-yandex</span></a></p>
       </article>
       <article class="cv-entry">
         <h3>Docker SQL Lab</h3>
         <p>Локальный стенд для практики SQL на PostgreSQL и MySQL с использованием Docker Compose. Автоматизированная инициализация демонстрационных баз данных, подключение учебных наборов данных, управление через Make и Bash.</p>
-        <p class="cv-project-link"><a href="https://github.com/yaleksandr89/docker-sql-lab" target="_blank" rel="noopener noreferrer nofollow">github.com/yaleksandr89/docker-sql-lab</a></p>
+        <p class="cv-project-link"><a class="text-link" href="https://github.com/yaleksandr89/docker-sql-lab" target="_blank" rel="noopener noreferrer nofollow"><span class="text-link__label">github.com/yaleksandr89/docker-sql-lab</span></a></p>
       </article>
     </section>
 
-    <section class="cv-section" id="education" aria-labelledby="education-title">
+    <section class="cv-section" id="education" tabindex="-1" aria-labelledby="education-title">
       <h2 id="education-title">Образование</h2>
-      <h3><a href="https://narfu.ru" target="_blank" rel="noopener noreferrer nofollow">Северный (Арктический) федеральный университет имени М.В. Ломоносова</a></h3>
+      <h3><a class="text-link" href="https://narfu.ru" target="_blank" rel="noopener noreferrer nofollow"><span class="text-link__label">Северный (Арктический) федеральный университет имени М.В. Ломоносова</span></a></h3>
       <p>Бакалавр, 09.03.02 «Информационные системы и технологии». 2011–2016.</p>
       <a
-        class="document-link"
+        class="document-link text-link"
         href="/image/docs/yurchenko-a-a-diplom-safu.jpg"
         target="_blank"
         rel="noopener noreferrer"
@@ -278,35 +345,22 @@ import { Icon } from 'astro-icon/components';
         data-preview-hint="Нажмите, чтобы открыть изображение в новой вкладке"
       >
         <Icon class="document-link__icon" name="mdi:certificate-outline" aria-hidden="true" />
-        <span>Посмотреть диплом</span>
+        <span class="text-link__label">Посмотреть диплом</span>
         <Icon class="document-link__external-icon" name="mdi:open-in-new" aria-hidden="true" />
       </a>
     </section>
 
-    <section class="cv-section" id="training" aria-labelledby="training-title">
+    <section class="cv-section" id="training" tabindex="-1" aria-labelledby="training-title">
       <h2 id="training-title">Повышение квалификации</h2>
-      <h3><a href="https://www.dvfu.ru" target="_blank" rel="noopener noreferrer nofollow">Дальневосточный федеральный университет (ДВФУ)</a></h3>
+      <h3><a class="text-link" href="https://www.dvfu.ru" target="_blank" rel="noopener noreferrer nofollow"><span class="text-link__label">Дальневосточный федеральный университет (ДВФУ)</span></a></h3>
       <ul class="cv-responsibilities">
         <li>SQL и базы данных: реляционная модель и основы SQL-запросов. Ноябрь 2026.</li>
         <li>SQL и базы данных: проектирование и нормализация. Ноябрь 2026.</li>
         <li>SQL и базы данных: оконные функции. Май 2026.</li>
       </ul>
-      <a
-        class="document-link"
-        href="/image/docs/yurchenko-a-a-dvfu-sql-and-databases-window-functions.jpg"
-        target="_blank"
-        rel="noopener noreferrer"
-        data-document-preview
-        data-preview-alt="Удостоверение ДВФУ по программе «SQL и базы данных: оконные функции»"
-        data-preview-hint="Нажмите, чтобы открыть изображение в новой вкладке"
-      >
-        <Icon class="document-link__icon" name="mdi:certificate-outline" aria-hidden="true" />
-        <span>Удостоверение: оконные функции</span>
-        <Icon class="document-link__external-icon" name="mdi:open-in-new" aria-hidden="true" />
-      </a>
     </section>
 
-    <section class="cv-section" id="languages" aria-labelledby="languages-title">
+    <section class="cv-section" id="languages" tabindex="-1" aria-labelledby="languages-title">
       <h2 id="languages-title">Языки</h2>
       <p>Русский: родной. Английский: A2, чтение технической документации.</p>
     </section>

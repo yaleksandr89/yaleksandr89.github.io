@@ -1,0 +1,38 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  lang: 'ru' | 'en';
+}
+
+const { lang } = Astro.props;
+const label = lang === 'ru' ? 'Содержание' : 'Contents';
+const sections = [
+  { id: 'summary', icon: 'file-document-outline', ru: 'О себе', en: 'Professional Summary' },
+  { id: 'skills', icon: 'code-tags', ru: 'Технические навыки', en: 'Technical Skills' },
+  { id: 'experience', icon: 'briefcase-outline', ru: 'Опыт работы', en: 'Work Experience' },
+  { id: 'projects', icon: 'source-repository', ru: 'Собственные проекты', en: 'Personal Projects' },
+  { id: 'education', icon: 'school-outline', ru: 'Образование', en: 'Education' },
+  { id: 'training', icon: 'certificate-outline', ru: 'Повышение квалификации', en: 'Professional Development' },
+  { id: 'languages', icon: 'translate', ru: 'Языки', en: 'Languages' },
+];
+---
+
+<details class="notebook-contents" data-notebook-contents>
+  <summary>
+    <Icon name="mdi:chevron-left" aria-hidden="true" />
+    <span>{label}</span>
+  </summary>
+  <nav aria-label={label}>
+    <ul>
+      {sections.map((section) => (
+        <li>
+          <a href={`#${section.id}`} data-astro-reload>
+            <Icon name={`mdi:${section.icon}`} aria-hidden="true" />
+            <span>{section[lang]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</details>
