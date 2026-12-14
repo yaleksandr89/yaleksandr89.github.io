@@ -1,6 +1,4 @@
 ---
-import { Icon } from 'astro-icon/components';
-
 interface Props {
   lang: string;
   isNotFound: boolean;
@@ -13,9 +11,9 @@ const languages = [
   { code: 'en', label: 'English', href: isNotFound ? '/en/404/' : '/en/' },
 ];
 const themes = [
-  { value: 'light', icon: 'mdi:white-balance-sunny', label: isRussian ? 'Светлая' : 'Light' },
-  { value: 'system', icon: 'mdi:monitor', label: isRussian ? 'Системная' : 'System' },
-  { value: 'dark', icon: 'mdi:weather-night', label: isRussian ? 'Тёмная' : 'Dark' },
+  { value: 'light', label: isRussian ? 'Светлая' : 'Light' },
+  { value: 'system', label: isRussian ? 'Системная' : 'System' },
+  { value: 'dark', label: isRussian ? 'Тёмная' : 'Dark' },
 ];
 ---
 
@@ -26,7 +24,6 @@ const themes = [
   </div>
   <div class="notebook-toolbar__controls">
     <nav class="notebook-control notebook-control--language" aria-label={isRussian ? 'Выбор языка' : 'Language selection'}>
-      <Icon name="mdi:translate" aria-hidden="true" />
       {languages.map(({ code, label, href }) =>
         code === lang ? (
           <span lang={code} aria-current="page">{code.toUpperCase()}</span>
@@ -36,9 +33,25 @@ const themes = [
       )}
     </nav>
     <div class="notebook-control" data-theme-controls hidden role="group" aria-label={isRussian ? 'Тема оформления' : 'Color theme'}>
-      {themes.map(({ value, icon, label }) => (
+      {themes.map(({ value, label }) => (
         <button type="button" data-theme-choice={value} aria-pressed={value === 'light'} aria-label={label} title={label}>
-          <Icon name={icon} aria-hidden="true" />
+          {value === 'light' && (
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+            </svg>
+          )}
+          {value === 'system' && (
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="3" y="4" width="18" height="13" rx="1" />
+              <path d="M12 17v4m-4 0h8" />
+            </svg>
+          )}
+          {value === 'dark' && (
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20 14A8.5 8.5 0 0 1 10 4a8.5 8.5 0 1 0 10 10Z" />
+            </svg>
+          )}
         </button>
       ))}
     </div>
